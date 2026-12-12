@@ -25,11 +25,11 @@ a{color:#E9E5D9}a:hover{color:#FF6B2C}
 @keyframes ktilt{0%,100%{transform:rotateX(58deg) rotateZ(-8deg)}50%{transform:rotateX(64deg) rotateZ(8deg)}}
 details summary{cursor:pointer;list-style:none}details summary::-webkit-details-marker{display:none}
 details[open] .kplus{transform:rotate(45deg)}
-.kintro{position:fixed;inset:0;z-index:100;pointer-events:none;display:flex;align-items:center;justify-content:center;animation:kiOut 0s linear 2.5s forwards}
-.kdoor{position:absolute;inset:0;background:#050605}.kdL{clip-path:polygon(0 0,60.6% 0,40.6% 100%,0 100%);animation:kiL .95s cubic-bezier(.76,0,.24,1) 1.55s forwards}.kdR{clip-path:polygon(59.4% 0,100% 0,100% 100%,39.4% 100%);animation:kiR .95s cubic-bezier(.76,0,.24,1) 1.55s forwards}
-.kilogo{position:relative;width:150px;height:150px;overflow:visible;animation:kiPulse .5s ease 1.05s,kiGone .75s cubic-bezier(.6,0,.2,1) 1.5s forwards}.kipl,.kipr{transform-box:fill-box;transform-origin:center}
-.kipl{clip-path:inset(0 0 100% 0);animation:kiDraw .6s cubic-bezier(.65,0,.35,1) .15s forwards,kiSL .75s cubic-bezier(.6,0,.2,1) 1.5s forwards}.kipr{opacity:0;transform:translate(60%,-60%);animation:kiDrop .65s cubic-bezier(.2,1.4,.4,1) .55s forwards,kiSR .75s cubic-bezier(.6,0,.2,1) 1.5s forwards}
-@keyframes kiDraw{to{clip-path:inset(0 0 0 0)}}@keyframes kiDrop{to{opacity:1;transform:none}}@keyframes kiPulse{50%{transform:scale(1.07)}}@keyframes kiGone{to{transform:scale(1.5);opacity:0}}
+.kintro{position:fixed;inset:0;z-index:100;pointer-events:none;display:flex;align-items:center;justify-content:center;animation:kiOut 0s linear 2.6s forwards}
+.kdoor{position:absolute;inset:0;background:#050605}.kdL{clip-path:polygon(0 0,60.6% 0,40.6% 100%,0 100%);animation:kiL .95s cubic-bezier(.76,0,.24,1) 1.65s forwards}.kdR{clip-path:polygon(59.4% 0,100% 0,100% 100%,39.4% 100%);animation:kiR .95s cubic-bezier(.76,0,.24,1) 1.65s forwards}
+.kilogo{position:relative;width:150px;height:150px;overflow:visible;animation:kiGone .75s cubic-bezier(.6,0,.2,1) 1.6s forwards}.kipl,.kipr{transform-box:fill-box;transform-origin:center}
+.kipl{clip-path:inset(0 0 100% 0);animation:kiDraw .6s cubic-bezier(.65,0,.35,1) .15s forwards,kiSL .75s cubic-bezier(.6,0,.2,1) 1.6s forwards}.kipr{opacity:0;transform:translate(60%,-60%);animation:kiDrop .65s cubic-bezier(.2,1.4,.4,1) .55s forwards,kiSR .75s cubic-bezier(.6,0,.2,1) 1.6s forwards}
+@keyframes kiDraw{to{clip-path:inset(0 0 0 0)}}@keyframes kiDrop{to{opacity:1;transform:none}}.kishine{transform:translateX(-46px) skewX(-22deg);animation:kiShine .8s cubic-bezier(.45,0,.25,1) .95s forwards}@keyframes kiShine{to{transform:translateX(120px) skewX(-22deg)}}@keyframes kiGone{to{transform:scale(1.5);opacity:0}}
 @keyframes kiSL{to{transform:translate(-16%,9%)}}@keyframes kiSR{from{opacity:1;transform:none}to{opacity:1;transform:translate(16%,-9%)}}@keyframes kiL{to{transform:translate(-78%,-8%)}}@keyframes kiR{to{transform:translate(78%,8%)}}@keyframes kiOut{to{visibility:hidden}}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion: reduce){*{animation-duration:0s!important}.kintro{display:none}}
@@ -43,7 +43,7 @@ html.lenis,html.lenis body{height:auto}html.lenis{scroll-behavior:auto!important
 <body>
 <div id="page" style="position: relative; background: #050605; color: #E9E5D9; font-family: 'Inter Tight', system-ui, sans-serif; min-height: 100vh; overflow-x: clip; width: 100%; max-width: 100vw">
 <canvas id="bg" aria-hidden="true" style="position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; display: block"></canvas>
-<div class="kintro" aria-hidden="true"><div class="kdoor kdL"></div><div class="kdoor kdR"></div><svg class="kilogo" viewBox="36 36 68 68"><polygon class="kipl" points="38,38 54,38 76,102 64,102" fill="#E9E5D9"></polygon><polygon class="kipr" points="86,38 102,38 87.6,80 71.6,80" fill="#FF6B2C"></polygon></svg></div>
+<div class="kintro" aria-hidden="true"><div class="kdoor kdL"></div><div class="kdoor kdR"></div><svg class="kilogo" viewBox="36 36 68 68"><polygon class="kipl" points="38,38 54,38 76,102 64,102" fill="#E9E5D9"></polygon><polygon class="kipr" points="86,38 102,38 87.6,80 71.6,80" fill="#FF6B2C"></polygon><defs><linearGradient id="kshineG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0"></stop><stop offset="0.5" stop-color="#FFFFFF" stop-opacity="1"></stop><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"></stop></linearGradient><clipPath id="kclipV"><polygon points="38,38 54,38 76,102 64,102"></polygon><polygon points="86,38 102,38 87.6,80 71.6,80"></polygon></clipPath></defs><rect class="kishine" x="14" y="-10" width="34" height="160" fill="url(#kshineG)" opacity="0.16"></rect><g clip-path="url(#kclipV)"><rect class="kishine" x="24" y="20" width="16" height="100" fill="url(#kshineG)"></rect></g></svg></div>
 <div style="position: relative; z-index: 1">
 
 <header style="max-width: 1320px; margin: 0 auto; padding: 20px clamp(16px, 4vw, 48px); box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px">
