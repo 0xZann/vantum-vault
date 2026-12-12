@@ -19,7 +19,7 @@ Works on any static host: GitHub Pages, Vercel, Netlify or Cloudflare Pages. Poi
 ## Still to fill in
 
 - `[TOTAL SUPPLY]` and `[CONTRACT ADDRESS]` in the Token section, once the token is live on Pons V2
-- Links for Buy $VNTM, Telegram, X and Connect Wallet (they currently point to `#access`)
+- Links for Buy $VNTM and Connect Wallet (they currently point to `#access`)
 
 ## Brand files
 
