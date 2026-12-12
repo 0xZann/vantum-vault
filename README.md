@@ -6,7 +6,7 @@ It is a single static page with no build step: `index.html` plus the `assets/` f
 
 ## Run locally
 
-Open `index.html` in a browser, or serve the folder:
+Live at https://vantum.fun. Open `index.html` in a browser, or serve the folder:
 
 ```bash
 npx serve .
