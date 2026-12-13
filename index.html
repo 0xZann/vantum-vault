@@ -79,8 +79,8 @@ html.lenis,html.lenis body{height:auto}html.lenis{scroll-behavior:auto!important
 </div>
 <h1 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(46px, 5.8vw, 86px); line-height: 0.95; letter-spacing: -0.02em">A vault the <em style="color: var(--accent)">quantum</em> era can't open.</h1>
 <div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-end; justify-content: space-between">
-<p style="margin: 0; max-width: 400px; font-size: 17px; line-height: 1.55; color: #B9B6AB">A smart-contract vault on Elysium that moves funds only when a post-quantum signature says so — with seeds sealed in NIST lattice cryptography.</p>
-<a href="#access" style="font-family: 'JetBrains Mono', monospace; font-size: 13px; text-decoration: none; color: #050605; background: var(--accent); padding: 16px 22px; min-height: 44px; box-sizing: border-box">OPEN A VAULT</a>
+<p style="margin: 0; max-width: 400px; font-size: 17px; line-height: 1.55; color: #B9B6AB">Seal your seed phrase with NIST post-quantum cryptography and split the key between people you trust. Vault Beta is live; the on-chain vault on Elysium comes next.</p>
+<a href="https://vantum.fun/vault" style="font-family: 'JetBrains Mono', monospace; font-size: 13px; text-decoration: none; color: #050605; background: var(--accent); padding: 16px 22px; min-height: 44px; box-sizing: border-box">OPEN VAULT BETA</a>
 </div>
 </div>
 
@@ -123,15 +123,15 @@ html.lenis,html.lenis body{height:auto}html.lenis{scroll-behavior:auto!important
 <div style="display: flex; flex-direction: column">
 <div style="display: flex; gap: 28px; padding: 20px 0; border-top: 1px solid #1F201C">
 <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--accent); width: 32px; flex-shrink: 0">01</span>
-<div><h3 style="margin: 0 0 8px; font-size: 21px; font-weight: 500">Seeds sealed in a lattice</h3><p style="margin: 0; color: #B9B6AB; line-height: 1.55">Your seed phrase and private keys are encrypted on your device and wrapped with ML-KEM. No known quantum shortcut opens it.</p></div>
+<div><h3 style="margin: 0 0 8px; font-size: 21px; font-weight: 500">Seeds sealed in a lattice</h3><p style="margin: 0; color: #B9B6AB; line-height: 1.55">Your seed phrase is encrypted on your own device and its key is wrapped with ML-KEM-1024. No known quantum shortcut opens it.</p></div>
 </div>
 <div style="display: flex; gap: 28px; padding: 20px 0; border-top: 1px solid #1F201C">
 <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--accent); width: 32px; flex-shrink: 0">02</span>
-<div><h3 style="margin: 0 0 8px; font-size: 21px; font-weight: 500">Split, never whole</h3><p style="margin: 0; color: #B9B6AB; line-height: 1.55">Threshold MPC breaks each key into shares across your devices and guardians. No single machine ever holds the full key.</p></div>
+<div><h3 style="margin: 0 0 8px; font-size: 21px; font-weight: 500">Split, never whole</h3><p style="margin: 0; color: #B9B6AB; line-height: 1.55">Your vault key is split into shares for you and the people you trust. Any two open it; one share alone opens nothing.</p></div>
 </div>
 <div style="display: flex; gap: 28px; padding: 20px 0; border-top: 1px solid #1F201C; border-bottom: 1px solid #1F201C">
 <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--accent); width: 32px; flex-shrink: 0">03</span>
-<div><h3 style="margin: 0 0 8px; font-size: 21px; font-weight: 500">Checked on-chain</h3><p style="margin: 0; color: #B9B6AB; line-height: 1.55">Your vault is a smart-contract wallet on Elysium. A transfer only goes through when a valid ML-DSA signature and your rules — limits, allowlists, time locks — both check out.</p></div>
+<div><h3 style="margin: 0 0 8px; font-size: 21px; font-weight: 500">Checked on-chain <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8F8D83; letter-spacing: .08em; vertical-align: middle">· NEXT</span></h3><p style="margin: 0; color: #B9B6AB; line-height: 1.55">Next on Elysium: a smart-contract wallet where a transfer only goes through when a valid ML-DSA signature and your rules — limits, allowlists, time locks — both check out.</p></div>
 </div>
 </div>
 </div>
@@ -215,7 +215,7 @@ html.lenis,html.lenis body{height:auto}html.lenis{scroll-behavior:auto!important
 <div style="flex: 1 1 100%; min-width: 0; max-width: 980px">
 <details style="border-top: 1px solid #1F201C; padding: 20px 0"><summary style="display: flex; justify-content: space-between; gap: 24px; font-size: 22px"><span>Why “Vantum”?</span><span class="kplus" style="color: var(--accent); transition: transform .2s">+</span></summary><p style="margin: 18px 0 0; max-width: 620px; color: #B9B6AB; line-height: 1.6">Vault + quantum. A vault built for the quantum era — and like a quantum state, the key inside can't be copied: no full key ever exists on any single device or server.</p></details>
 <details style="border-top: 1px solid #1F201C; padding: 20px 0"><summary style="display: flex; justify-content: space-between; gap: 24px; font-size: 22px"><span>Can a quantum computer drain my wallet today?</span><span class="kplus" style="color: var(--accent); transition: transform .2s">+</span></summary><p style="margin: 18px 0 0; max-width: 620px; color: #B9B6AB; line-height: 1.6">Not yet — none is large enough. But public keys on-chain never go away, so the keys behind them need protecting long before that day comes.</p></details>
-<details style="border-top: 1px solid #1F201C; padding: 20px 0"><summary style="display: flex; justify-content: space-between; gap: 24px; font-size: 22px"><span>Does Vantum ever hold my keys?</span><span class="kplus" style="color: var(--accent); transition: transform .2s">+</span></summary><p style="margin: 18px 0 0; max-width: 620px; color: #B9B6AB; line-height: 1.6">No. Encryption happens on your device and key shares stay with you and your guardians. Our servers only ever see sealed data.</p></details>
+<details style="border-top: 1px solid #1F201C; padding: 20px 0"><summary style="display: flex; justify-content: space-between; gap: 24px; font-size: 22px"><span>Does Vantum ever hold my keys?</span><span class="kplus" style="color: var(--accent); transition: transform .2s">+</span></summary><p style="margin: 18px 0 0; max-width: 620px; color: #B9B6AB; line-height: 1.6">No. Vault Beta runs entirely in your browser and uploads nothing. The sealed box and the shares stay with you and the people you choose.</p></details>
 <details style="border-top: 1px solid #1F201C; padding: 20px 0"><summary style="display: flex; justify-content: space-between; gap: 24px; font-size: 22px"><span>What if Elysium adds post-quantum signatures natively?</span><span class="kplus" style="color: var(--accent); transition: transform .2s">+</span></summary><p style="margin: 18px 0 0; max-width: 620px; color: #B9B6AB; line-height: 1.6">Your vault moves funds to new quantum-safe addresses in one guided migration, signed under the same policies you already set.</p></details>
 <details style="border-top: 1px solid #1F201C; border-bottom: 1px solid #1F201C; padding: 20px 0"><summary style="display: flex; justify-content: space-between; gap: 24px; font-size: 22px"><span>What if I lose a device?</span><span class="kplus" style="color: var(--accent); transition: transform .2s">+</span></summary><p style="margin: 18px 0 0; max-width: 620px; color: #B9B6AB; line-height: 1.6">Pick a set of trusted guardians. Your key can only be rebuilt when enough of them approve — one lost phone is never the end.</p></details>
 </div>

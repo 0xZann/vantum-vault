@@ -49,3 +49,20 @@ The `/stake` page is switched off. The prototype code stays here for later: cont
 ```bash
 npx esbuild src/stake.js --bundle --format=esm --splitting --minify --target=es2020 --outdir=assets/stake --chunk-names=c-[hash]
 ```
+
+## Vault Beta
+
+`/vault` seals a secret (for example a seed phrase) entirely in the browser:
+
+1. A random 64-byte seed generates an ML-KEM-1024 key pair; ML-KEM-1024 encapsulates a shared secret to it.
+2. HKDF-SHA256 (plus an optional passphrase stretched with PBKDF2-SHA256, 600,000 rounds) turns that into an AES-256-GCM key that encrypts the secret.
+3. The seed is split with Shamir secret sharing (`shamir-secret-sharing`, 2 of 3 by default). The page outputs a sealed box (JSON) and share codes; nothing else is kept.
+
+The page has a Content-Security-Policy with `connect-src 'none'`, so it cannot send anything over the network. Beta, unaudited: don't seal the seed of a wallet holding real funds until it is audited.
+
+Source: `src/vault-core.js` (crypto), `src/vault.js` (page). Tests: `node --test src/vault-core.test.mjs`. Build:
+
+```bash
+npm i @noble/post-quantum shamir-secret-sharing qrcode esbuild
+npx esbuild src/vault.js --bundle --format=esm --splitting --minify --target=es2020 --outdir=assets/vault --chunk-names=c-[hash]
+```

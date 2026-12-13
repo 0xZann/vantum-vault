@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Vault Beta · VANTUM</title>
+<meta name="description" content="Seal a seed phrase with post-quantum encryption on your own device and split the key between people you trust.">
+<meta name="theme-color" content="#050605">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0;background:#050605;color:#E9E5D9;font-family:'Inter Tight',system-ui,sans-serif;overflow-x:hidden}
+a{color:#E9E5D9}a:hover{color:#FF6B2C}
+.mono,code,.label{font-family:'JetBrains Mono',ui-monospace,monospace}
+.wrap{max-width:980px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;white-space:nowrap}
+.btn{font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.04em;border:0;border-radius:6px;cursor:pointer;min-height:44px;padding:0 18px;background:#E9E5D9;color:#050605;display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none}
+.btn.accent{background:#FF6B2C}.btn.ghost{background:transparent;color:#E9E5D9;border:1px solid #3A3B34}
+.btn:disabled{opacity:.5;cursor:wait}
+.warn{border:1px solid #FF6B2C;border-radius:8px;color:#FFB08A;padding:14px 16px;font-size:14px;line-height:1.55;margin:8px 0 0}
+.warn b{color:#FF6B2C}
+h1{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(46px,8vw,88px);line-height:.95;letter-spacing:-.02em;margin:28px 0 14px}
+h1 em{color:#FF6B2C}
+.lead{color:#B9B6AB;font-size:17px;line-height:1.6;max-width:660px;margin:0 0 28px}
+.tabs{display:flex;gap:8px;margin-bottom:16px}
+.tab{flex:1;background:transparent;color:#B9B6AB;border:1px solid #2A2B26;border-radius:8px;min-height:48px;font-family:'JetBrains Mono',monospace;font-size:14px;letter-spacing:.08em;cursor:pointer}
+.tab[aria-selected="true"]{background:#E9E5D9;color:#050605;border-color:#E9E5D9}
+.card{border:1px solid #1F201C;border-radius:12px;background:rgba(16,17,13,.7);padding:clamp(18px,3vw,28px);display:flex;flex-direction:column;gap:16px}
+.stack{display:flex;flex-direction:column;gap:8px}
+.label{font-size:12px;color:#8F8D83;letter-spacing:.08em}
+textarea,input[type=password],input[type=text],select{width:100%;background:#0B0C0A;border:1px solid #2A2B26;border-radius:8px;color:#E9E5D9;padding:12px 14px;font-size:16px;font-family:inherit}
+textarea:focus,input:focus,select:focus{outline:2px solid #FF6B2C;outline-offset:1px}
+textarea.mono{font-size:14px}
+.masked{-webkit-text-security:disc}
+.row{display:flex;flex-wrap:wrap;gap:12px}.row>*{flex:1 1 220px;min-width:0}
+.check{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:#B9B6AB;line-height:1.5}
+.check input{width:20px;height:20px;margin-top:2px;accent-color:#FF6B2C;flex-shrink:0}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.error{color:#FF8A5C;font-size:14px;margin:0}
+.muted{color:#B9B6AB;font-size:14px;line-height:1.6;margin:0}
+.shares{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.share{border:1px solid #2A2B26;border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:12px;align-items:flex-start;background:#0B0C0A}
+.share-head{display:flex;justify-content:space-between;width:100%}
+.share img{border-radius:6px;background:#E9E5D9}
+.share code{font-size:11.5px;line-height:1.5;color:#E9E5D9;word-break:break-all}
+.steps{margin:0;padding-left:20px;color:#B9B6AB;font-size:14px;line-height:1.7}
+.blurred{filter:blur(6px)}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:28px 0}
+.how div{border-top:1px solid #2A2B26;padding-top:14px}
+.how b{display:block;font-weight:500;margin:6px 0 4px}
+.file{position:relative;overflow:hidden}
+.file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+footer{padding:40px 0;color:#8F8D83;font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<a class="logo" href="./">
+<svg width="26" height="26" viewBox="36 36 68 68" aria-hidden="true"><polygon points="38,38 54,38 76,102 64,102" fill="#E9E5D9"/><polygon points="86,38 102,38 87.6,80 71.6,80" fill="#FF6B2C"/></svg>
+<span class="mono" style="font-size:15px;font-weight:500;letter-spacing:.26em">VANTUM</span></a>
+<span class="label" style="color:#FF6B2C">VAULT BETA</span>
+</header>
+
+<p class="warn"><b>BETA, NOT AUDITED.</b> Try it with a test phrase first. Don't seal the seed phrase of a wallet holding real funds until an independent audit is done. Everything runs on this device: this page cannot send anything over the internet.</p>
+
+<h1>Seal it. <em>Split it.</em></h1>
+<p class="lead">Encrypt a seed phrase or any secret with post-quantum cryptography, right here in your browser. The key is split into shares for you and the people you trust. Any two of them, together with the sealed box, open it again. No one share can.</p>
+
+<div class="how">
+<div><span class="label" style="color:#FF6B2C">01</span><b>Sealed on your device</b><span class="muted">ML-KEM-1024 and AES-256-GCM. Nothing is uploaded.</span></div>
+<div><span class="label" style="color:#FF6B2C">02</span><b>Key split into shares</b><span class="muted">Shamir secret sharing, 2 of 3 by default.</span></div>
+<div><span class="label" style="color:#FF6B2C">03</span><b>Open with any two</b><span class="muted">Lose one share and you can still recover.</span></div>
+</div>
+
+<div class="tabs" role="tablist">
+<button class="tab" id="tab-seal" role="tab" type="button" aria-selected="true">SEAL</button>
+<button class="tab" id="tab-open" role="tab" type="button" aria-selected="false">OPEN</button>
+</div>
+
+<section id="panel-seal">
+<div class="card" id="seal-form">
+<div class="stack">
+<div style="display:flex;justify-content:space-between;align-items:center"><label class="label" for="in-secret">SECRET TO SEAL</label><button class="btn ghost" id="btn-toggle-secret" type="button" style="min-height:32px;padding:0 12px">HIDE</button></div>
+<textarea id="in-secret" rows="4" placeholder="Your seed phrase or any secret" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off"></textarea>
+</div>
+<div class="row">
+<div class="stack"><label class="label" for="in-pass">PASSPHRASE (OPTIONAL)</label><input id="in-pass" type="password" autocomplete="new-password" placeholder="Adds a second lock"></div>
+<div class="stack"><label class="label" for="in-pass2">REPEAT PASSPHRASE</label><input id="in-pass2" type="password" autocomplete="new-password"></div>
+</div>
+<div class="stack">
+<label class="label" for="in-split">SHARES</label>
+<select id="in-split"><option value="2-3" selected>2 of 3 shares needed to open</option><option value="3-5">3 of 5 shares needed to open</option><option value="2-2">2 of 2 shares needed to open</option></select>
+</div>
+<label class="check"><input type="checkbox" id="in-ack"><span>I understand this is a beta. If I lose the sealed box, too many shares or the passphrase, no one can recover my secret, including Vantum.</span></label>
+<p class="error" id="seal-error" hidden></p>
+<div class="actions"><button class="btn accent" id="btn-seal" type="button">SEAL</button></div>
+</div>
+
+<div class="card" id="seal-result" hidden>
+<div class="stack"><span class="label" style="color:#FF6B2C">SEALED</span><p class="muted" id="sealed-summary"></p></div>
+<ol class="steps">
+<li>Download the sealed box and keep a copy somewhere safe. It is useless without the shares.</li>
+<li>Save each share separately: one for you, the others for people or places you trust. Never keep enough shares together with the box.</li>
+<li>Remember your passphrase if you set one. It is not stored anywhere.</li>
+</ol>
+<div class="actions"><button class="btn accent" id="btn-box-download" type="button">DOWNLOAD SEALED BOX</button><button class="btn ghost" id="btn-box-copy" type="button">COPY BOX</button></div>
+<div class="shares" id="share-list"></div>
+<div class="actions"><button class="btn ghost" id="btn-seal-again" type="button">SEAL ANOTHER</button></div>
+</div>
+</section>
+
+<section id="panel-open" hidden>
+<div class="card">
+<div class="stack">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><label class="label" for="in-box">SEALED BOX</label><span class="btn ghost file" style="min-height:32px;padding:0 12px">LOAD FILE<input type="file" id="file-box" accept=".json,application/json" aria-label="Load sealed box file"></span></div>
+<textarea id="in-box" class="mono" rows="4" placeholder="Paste the sealed box, or load the .json file" spellcheck="false" autocomplete="off"></textarea>
+</div>
+<div class="stack" id="share-inputs"></div>
+<div class="actions"><button class="btn ghost" id="btn-add-share" type="button">ADD ANOTHER SHARE</button><span class="btn ghost file">LOAD SHARE FILES<input type="file" id="file-shares" accept=".txt,text/plain" multiple aria-label="Load share files"></span></div>
+<div class="stack"><label class="label" for="in-open-pass">PASSPHRASE (IF YOU SET ONE)</label><input id="in-open-pass" type="password" autocomplete="off"></div>
+<p class="error" id="open-error" hidden></p>
+<div class="actions"><button class="btn accent" id="btn-open" type="button">OPEN</button></div>
+<div class="stack" id="open-result" hidden>
+<span class="label" style="color:#FF6B2C">YOUR SECRET</span>
+<textarea id="opened-secret" rows="4" readonly spellcheck="false" class="blurred"></textarea>
+<div class="actions"><button class="btn" id="btn-reveal" type="button">SHOW / HIDE</button><button class="btn ghost" id="btn-copy-secret" type="button">COPY</button><button class="btn ghost" id="btn-clear" type="button">CLEAR EVERYTHING</button></div>
+</div>
+</div>
+</section>
+
+<footer class="mono">VANTUM · Vault Beta · open source at github.com/0xZann/vantum-vault · <a href="./">back to vantum.fun</a></footer>
+</div>
+<script type="module" src="assets/vault/vault.js"></script>
+</body>
+</html>
