@@ -40,7 +40,8 @@ Add `vantum.fun` to the allowed domains of the project in the Reown dashboard.
 
 A hidden page at `/stake` (not linked from the site, `noindex`) runs the Stake to Guard prototype on Robinhood Chain Testnet (chain ID 46630) with a valueless test token, tVNTM.
 
-- `contracts/` holds the Solidity: `GuardianStaking.sol` (bond, heartbeat, assignment, fees, unbonding, slashing) and `TestVNTM.sol` (test token with a daily faucet). Unaudited prototype, testnet only.
+- `contracts/` holds the Solidity: `GuardianStaking.sol` and `TestVNTM.sol` (test token with a daily faucet). Unaudited prototype, testnet only.
+- `GuardianStaking` has no owner. Its settings are fixed at deployment, nobody can move or freeze a stake, and guardians withdraw on their own after the unbonding period. The only penalty is automatic: a guardian that guards a vault and misses its heartbeat window can be reported by anyone and loses 5% of its bond, half to the reporter and half burned. The deployer only receives the 10% protocol share of vault fees.
 - Tests: `cd contracts && npm i && forge test`
 - Deploy: either press Deploy on `/stake` with a connected wallet, or `forge script script/Deploy.s.sol --rpc-url https://rpc.testnet.chain.robinhood.com --broadcast --interactives 1`
 - After deploying, put the two addresses in `src/stake-config.js` and rebuild `assets/stake/`:

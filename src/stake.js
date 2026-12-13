@@ -171,7 +171,7 @@ async function refresh() {
   $('addr-token').textContent = addrs.token
   $('link-staking').href = EXPLORER + '/address/' + addrs.staking
   try {
-    const [minStake, count, balance, g, eligible, mine, unbondingPeriod, windowS] = await Promise.all([
+    const [minStake, count, balance, g, eligible, mine, unbondingPeriod, windowS, penaltyBps, late] = await Promise.all([
       read(staking(), 'minStake'),
       read(staking(), 'guardianCount'),
       read(token(), 'balanceOf', [account]),
@@ -179,13 +179,18 @@ async function refresh() {
       read(staking(), 'isEligible', [account]),
       read(staking(), 'guardianOf', [account]),
       read(staking(), 'unbondingPeriod'),
-      read(staking(), 'heartbeatWindow')
+      read(staking(), 'heartbeatWindow'),
+      read(staking(), 'penaltyBps'),
+      read(staking(), 'penalizableGuardians', [0n, 200n])
     ])
     $('s-min').textContent = fmt(minStake) + ' tVNTM'
     $('s-count').textContent = count.toString()
     $('s-balance').textContent = fmt(balance) + ' tVNTM'
     $('s-unbond').textContent = Number(unbondingPeriod) / 86400 + ' days'
     $('s-window').textContent = Number(windowS) / 3600 + ' hours'
+    $('s-penalty').textContent = Number(penaltyBps) / 100 + '% per missed window'
+    $('r-late').textContent = late.length ? late.length + ' late guardian' + (late.length > 1 ? 's' : '') : 'None right now'
+    $('btn-report').disabled = !late.length
     $('g-status').textContent = STATUS[g.status] + (g.status === 1 ? (eligible ? ' · eligible' : ' · not eligible') : '')
     $('g-stake').textContent = fmt(g.stake) + ' tVNTM'
     $('g-unbonding').textContent = fmt(g.unbonding) + ' tVNTM'
@@ -241,7 +246,7 @@ function wire() {
     const h2 = await deployContract(config, {
       abi: GuardianStaking.abi,
       bytecode: GuardianStaking.bytecode,
-      args: [r1.contractAddress, parseUnits('1000', 18), 3n * 86400n, 86400n, 1000, account, account]
+      args: [r1.contractAddress, parseUnits('1000', 18), 3n * 86400n, 86400n, 1000, 500, 5000, account]
     })
     log('Deploy GuardianStaking: sent', h2)
     const r2 = await waitForTransactionReceipt(config, { hash: h2 })
@@ -295,6 +300,15 @@ function wire() {
     const amount = amountFrom('in-fee')
     await ensureAllowance(amount)
     await send('Pay guardian fee', { ...staking(), functionName: 'payFee', args: [amount] })
+  })
+
+  $('btn-report').onclick = busy($('btn-report'), async () => {
+    const late = (await read(staking(), 'penalizableGuardians', [0n, 200n])).filter(
+      (a) => a.toLowerCase() !== account.toLowerCase()
+    )
+    if (!late.length) throw new Error('No late guardian to report')
+    log('Reporting ' + short(late[0]))
+    await send('Report missed heartbeat', { ...staking(), functionName: 'reportMissedHeartbeat', args: [late[0]] })
   })
 
   $('btn-forget').onclick = () => {

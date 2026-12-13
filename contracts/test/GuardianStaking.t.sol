@@ -9,21 +9,24 @@ contract GuardianStakingTest is Test {
     TestVNTM token;
     GuardianStaking staking;
 
-    address owner = makeAddr("owner");
     address treasury = makeAddr("treasury");
     address alice = makeAddr("alice"); // guardian
     address bob = makeAddr("bob"); // guardian
     address carol = makeAddr("carol"); // vault owner
+    address dave = makeAddr("dave"); // reporter
 
     uint256 constant MIN = 1_000 ether;
     uint64 constant UNBOND = 7 days;
     uint64 constant WINDOW = 1 days;
     uint16 constant FEE_BPS = 1_000; // 10%
+    uint16 constant PENALTY_BPS = 500; // 5%
+    uint16 constant REPORTER_BPS = 5_000; // half to the reporter, half burned
     bytes constant KEY = hex"a1b2c3d4";
+    address constant BURN = 0x000000000000000000000000000000000000dEaD;
 
     function setUp() public {
         token = new TestVNTM();
-        staking = new GuardianStaking(token, MIN, UNBOND, WINDOW, FEE_BPS, treasury, owner);
+        staking = new GuardianStaking(token, MIN, UNBOND, WINDOW, FEE_BPS, PENALTY_BPS, REPORTER_BPS, treasury);
         address[3] memory users = [alice, bob, carol];
         for (uint256 i; i < users.length; i++) {
             vm.prank(users[i]);
@@ -38,7 +41,33 @@ contract GuardianStakingTest is Test {
         staking.register(amount, KEY);
     }
 
-    // --- faucet -----------------------------------------------------------
+    function _guard(address guardian, address owner) internal {
+        vm.prank(owner);
+        staking.assignGuardian(guardian);
+    }
+
+    // --- deployment --------------------------------------------------------------
+
+    function test_ConstructorBounds() public {
+        vm.expectRevert(GuardianStaking.InvalidParam.selector);
+        new GuardianStaking(token, 0, UNBOND, WINDOW, FEE_BPS, PENALTY_BPS, REPORTER_BPS, treasury);
+        vm.expectRevert(GuardianStaking.InvalidParam.selector);
+        new GuardianStaking(token, MIN, 61 days, WINDOW, FEE_BPS, PENALTY_BPS, REPORTER_BPS, treasury);
+        vm.expectRevert(GuardianStaking.InvalidParam.selector);
+        new GuardianStaking(token, MIN, UNBOND, 59 minutes, FEE_BPS, PENALTY_BPS, REPORTER_BPS, treasury);
+        vm.expectRevert(GuardianStaking.InvalidParam.selector);
+        new GuardianStaking(token, MIN, UNBOND, WINDOW, 2_001, PENALTY_BPS, REPORTER_BPS, treasury);
+        vm.expectRevert(GuardianStaking.InvalidParam.selector);
+        new GuardianStaking(token, MIN, UNBOND, WINDOW, FEE_BPS, 0, REPORTER_BPS, treasury);
+        vm.expectRevert(GuardianStaking.InvalidParam.selector);
+        new GuardianStaking(token, MIN, UNBOND, WINDOW, FEE_BPS, 2_001, REPORTER_BPS, treasury);
+        vm.expectRevert(GuardianStaking.InvalidParam.selector);
+        new GuardianStaking(token, MIN, UNBOND, WINDOW, FEE_BPS, PENALTY_BPS, 10_001, treasury);
+        vm.expectRevert(GuardianStaking.ZeroAddress.selector);
+        new GuardianStaking(token, MIN, UNBOND, WINDOW, FEE_BPS, PENALTY_BPS, REPORTER_BPS, address(0));
+    }
+
+    // --- faucet --------------------------------------------------------------------
 
     function test_FaucetCooldown() public {
         vm.prank(alice);
@@ -50,7 +79,7 @@ contract GuardianStakingTest is Test {
         assertEq(token.balanceOf(alice), 20_000 ether);
     }
 
-    // --- register ---------------------------------------------------------
+    // --- register ------------------------------------------------------------------
 
     function test_Register() public {
         _register(alice, MIN);
@@ -63,26 +92,22 @@ contract GuardianStakingTest is Test {
         assertEq(token.balanceOf(address(staking)), MIN);
     }
 
-    function test_RegisterRevertsBelowMin() public {
+    function test_RegisterReverts() public {
         vm.prank(alice);
         vm.expectRevert(GuardianStaking.BelowMinStake.selector);
         staking.register(MIN - 1, KEY);
-    }
 
-    function test_RegisterRevertsTwice() public {
+        vm.prank(alice);
+        vm.expectRevert(GuardianStaking.EmptyKey.selector);
+        staking.register(MIN, "");
+
         _register(alice, MIN);
         vm.prank(alice);
         vm.expectRevert(GuardianStaking.AlreadyRegistered.selector);
         staking.register(MIN, KEY);
     }
 
-    function test_RegisterRevertsEmptyKey() public {
-        vm.prank(alice);
-        vm.expectRevert(GuardianStaking.EmptyKey.selector);
-        staking.register(MIN, "");
-    }
-
-    // --- stake, key, heartbeat ---------------------------------------------
+    // --- stake, key, heartbeat -------------------------------------------------------
 
     function test_AddStakeAndRotateKey() public {
         _register(alice, MIN);
@@ -110,12 +135,11 @@ contract GuardianStakingTest is Test {
         staking.heartbeat();
     }
 
-    // --- assignment ----------------------------------------------------------
+    // --- assignment ------------------------------------------------------------------
 
     function test_AssignReleaseAndResign() public {
         _register(alice, MIN);
-        vm.prank(carol);
-        staking.assignGuardian(alice);
+        _guard(alice, carol);
         assertEq(staking.guardianOf(carol), alice);
         assertEq(staking.getGuardian(alice).assigned, 1);
 
@@ -124,8 +148,7 @@ contract GuardianStakingTest is Test {
         assertEq(staking.guardianOf(carol), address(0));
         assertEq(staking.getGuardian(alice).assigned, 0);
 
-        vm.prank(carol);
-        staking.assignGuardian(alice);
+        _guard(alice, carol);
         vm.prank(alice);
         staking.resign(carol);
         assertEq(staking.guardianOf(carol), address(0));
@@ -142,8 +165,7 @@ contract GuardianStakingTest is Test {
         vm.expectRevert(abi.encodeWithSelector(GuardianStaking.NotEligible.selector, bob));
         staking.assignGuardian(bob);
 
-        vm.prank(carol);
-        staking.assignGuardian(alice);
+        _guard(alice, carol);
         _register(bob, MIN);
         vm.prank(carol);
         vm.expectRevert(abi.encodeWithSelector(GuardianStaking.AlreadyHasGuardian.selector, alice));
@@ -162,12 +184,11 @@ contract GuardianStakingTest is Test {
         staking.assignGuardian(alice);
     }
 
-    // --- fees ----------------------------------------------------------------
+    // --- fees --------------------------------------------------------------------------
 
     function test_PayFeeSplits() public {
         _register(alice, MIN);
-        vm.prank(carol);
-        staking.assignGuardian(alice);
+        _guard(alice, carol);
         uint256 aliceBefore = token.balanceOf(alice);
         vm.prank(carol);
         staking.payFee(100 ether);
@@ -181,7 +202,7 @@ contract GuardianStakingTest is Test {
         staking.payFee(1 ether);
     }
 
-    // --- unbond and withdraw ---------------------------------------------------
+    // --- unbond and withdraw, no approval needed -----------------------------------------
 
     function test_PartialUnbondMustKeepMin() public {
         _register(alice, MIN + 100 ether);
@@ -197,13 +218,18 @@ contract GuardianStakingTest is Test {
         assertTrue(staking.isEligible(alice));
     }
 
-    function test_FullUnbondBlockedWhileGuarding() public {
+    function test_FullUnbondBlockedWhileGuardingUntilResign() public {
         _register(alice, MIN);
-        vm.prank(carol);
-        staking.assignGuardian(alice);
+        _guard(alice, carol);
         vm.prank(alice);
         vm.expectRevert(abi.encodeWithSelector(GuardianStaking.StillAssigned.selector, uint32(1)));
         staking.requestUnbond(MIN);
+
+        vm.startPrank(alice);
+        staking.resign(carol);
+        staking.requestUnbond(MIN);
+        vm.stopPrank();
+        assertEq(uint8(staking.getGuardian(alice).status), uint8(GuardianStaking.Status.Unbonding));
     }
 
     function test_FullExitAndReRegister() public {
@@ -211,7 +237,6 @@ contract GuardianStakingTest is Test {
         vm.prank(alice);
         staking.requestUnbond(MIN);
         assertFalse(staking.isEligible(alice));
-        assertEq(uint8(staking.getGuardian(alice).status), uint8(GuardianStaking.Status.Unbonding));
 
         vm.prank(alice);
         vm.expectRevert(abi.encodeWithSelector(GuardianStaking.StillLocked.selector, block.timestamp + UNBOND));
@@ -235,109 +260,120 @@ contract GuardianStakingTest is Test {
         staking.withdraw();
     }
 
-    // --- slashing --------------------------------------------------------------
+    // --- automatic penalty -----------------------------------------------------------------
 
-    function test_SlashOnlySlasher() public {
+    function test_ReportNeedsLateGuardianWithVaults() public {
         _register(alice, MIN);
-        vm.prank(carol);
-        vm.expectRevert(GuardianStaking.NotSlasher.selector);
-        staking.slash(alice, 1_000, bytes32("evidence"));
+        vm.warp(block.timestamp + WINDOW + 1);
+        assertFalse(staking.isPenalizable(alice)); // late but guards nothing
+        vm.prank(dave);
+        vm.expectRevert(abi.encodeWithSelector(GuardianStaking.NotPenalizable.selector, alice));
+        staking.reportMissedHeartbeat(alice);
+
+        vm.prank(alice);
+        staking.heartbeat();
+        _guard(alice, carol);
+        vm.warp(block.timestamp + WINDOW);
+        assertFalse(staking.isPenalizable(alice)); // exactly on the edge is fine
+        vm.warp(block.timestamp + 1);
+        assertTrue(staking.isPenalizable(alice));
     }
 
-    function test_SlashCoversUnbonding() public {
+    function test_ReportPaysReporterAndBurns() public {
         _register(alice, 2_000 ether);
-        vm.prank(alice);
-        staking.requestUnbond(2_000 ether);
+        _guard(alice, carol);
+        vm.warp(block.timestamp + WINDOW + 1);
 
-        vm.prank(owner);
-        staking.slash(alice, 5_000, bytes32("evidence"));
-        GuardianStaking.Guardian memory g = staking.getGuardian(alice);
-        assertEq(g.unbonding, 1_000 ether);
-        assertEq(token.balanceOf(treasury), 1_000 ether);
+        vm.prank(dave);
+        staking.reportMissedHeartbeat(alice);
+        // 5% of 2,000 = 100: 50 to dave, 50 burned
+        assertEq(token.balanceOf(dave), 50 ether);
+        assertEq(token.balanceOf(BURN), 50 ether);
+        assertEq(staking.getGuardian(alice).stake, 1_900 ether);
+        assertEq(token.balanceOf(treasury), 0); // the provider earns nothing from penalties
     }
 
-    function test_SlashTakesStakeFirstAndMakesIneligible() public {
-        _register(alice, 1_200 ether);
-        vm.prank(alice);
-        staking.requestUnbond(200 ether);
+    function test_ReportOncePerWindow() public {
+        _register(alice, 2_000 ether);
+        _guard(alice, carol);
+        vm.warp(block.timestamp + WINDOW + 1);
+        vm.prank(dave);
+        staking.reportMissedHeartbeat(alice);
 
-        vm.prank(owner);
-        staking.slash(alice, 5_000, bytes32("evidence")); // 50% of 1,200 = 600, all from stake
+        vm.prank(dave);
+        vm.expectRevert(abi.encodeWithSelector(GuardianStaking.NotPenalizable.selector, alice));
+        staking.reportMissedHeartbeat(alice);
+
+        vm.warp(block.timestamp + WINDOW + 1);
+        vm.prank(dave);
+        staking.reportMissedHeartbeat(alice); // 5% of 1,900 = 95, half is 47.5
+        assertEq(token.balanceOf(dave), 50 ether + 47.5 ether);
+    }
+
+    function test_HeartbeatStopsFurtherPenalties() public {
+        _register(alice, 2_000 ether);
+        _guard(alice, carol);
+        vm.warp(block.timestamp + WINDOW + 1);
+        vm.prank(dave);
+        staking.reportMissedHeartbeat(alice);
+        vm.prank(alice);
+        staking.heartbeat();
+        vm.warp(block.timestamp + WINDOW);
+        assertFalse(staking.isPenalizable(alice));
+    }
+
+    function test_PenaltyReachesUnbondingTokens() public {
+        _register(alice, 2_000 ether);
+        _guard(alice, carol);
+        vm.prank(alice);
+        staking.requestUnbond(1_000 ether);
+        vm.warp(block.timestamp + WINDOW + 1);
+
+        vm.prank(dave);
+        staking.reportMissedHeartbeat(alice); // 5% of 2,000 = 100, from stake first
         GuardianStaking.Guardian memory g = staking.getGuardian(alice);
-        assertEq(g.stake, 400 ether);
-        assertEq(g.unbonding, 200 ether);
+        assertEq(g.stake, 900 ether);
+        assertEq(g.unbonding, 1_000 ether);
         assertFalse(staking.isEligible(alice));
     }
 
-    function test_SlashBpsBounds() public {
-        _register(alice, MIN);
-        vm.startPrank(owner);
-        vm.expectRevert(GuardianStaking.InvalidBps.selector);
-        staking.slash(alice, 0, bytes32(0));
-        vm.expectRevert(GuardianStaking.InvalidBps.selector);
-        staking.slash(alice, 10_001, bytes32(0));
-        vm.stopPrank();
-    }
-
-    // --- admin -----------------------------------------------------------------
-
-    function test_SetParamsBoundsAndOwner() public {
-        vm.prank(carol);
-        vm.expectRevert();
-        staking.setParams(MIN, UNBOND, WINDOW, FEE_BPS);
-
-        vm.startPrank(owner);
-        vm.expectRevert(GuardianStaking.InvalidParam.selector);
-        staking.setParams(0, UNBOND, WINDOW, FEE_BPS);
-        vm.expectRevert(GuardianStaking.InvalidParam.selector);
-        staking.setParams(MIN, 61 days, WINDOW, FEE_BPS);
-        vm.expectRevert(GuardianStaking.InvalidParam.selector);
-        staking.setParams(MIN, UNBOND, 59 minutes, FEE_BPS);
-        vm.expectRevert(GuardianStaking.InvalidParam.selector);
-        staking.setParams(MIN, UNBOND, WINDOW, 2_001);
-        staking.setParams(2 * MIN, 3 days, 2 days, 500);
-        vm.stopPrank();
-        assertEq(staking.minStake(), 2 * MIN);
-    }
-
-    function test_SetSlasherAndTreasury() public {
-        vm.startPrank(owner);
-        staking.setSlasher(bob);
-        staking.setTreasury(carol);
-        vm.stopPrank();
-        assertEq(staking.slasher(), bob);
-        assertEq(staking.treasury(), carol);
-    }
-
-    function test_EligibleGuardiansPage() public {
+    function test_EligibleAndPenalizablePages() public {
         _register(alice, MIN);
         _register(bob, MIN);
+        _guard(alice, carol);
         vm.warp(block.timestamp + WINDOW + 1);
         vm.prank(bob);
         staking.heartbeat();
-        address[] memory list = staking.eligibleGuardians(0, 10);
-        assertEq(list.length, 1);
-        assertEq(list[0], bob);
+        address[] memory ok = staking.eligibleGuardians(0, 10);
+        assertEq(ok.length, 1);
+        assertEq(ok[0], bob);
+        address[] memory late = staking.penalizableGuardians(0, 10);
+        assertEq(late.length, 1);
+        assertEq(late[0], alice);
         assertEq(staking.eligibleGuardians(5, 10).length, 0);
     }
 
-    // --- invariant: every bonded token is accounted for --------------------------
+    // --- invariant: every bonded token is accounted for ----------------------------------------
 
-    function testFuzz_Accounting(uint96 stakeAmt, uint96 unbondAmt, uint16 bps) public {
+    function testFuzz_Accounting(uint96 stakeAmt, uint96 unbondAmt, uint8 reports) public {
         stakeAmt = uint96(bound(stakeAmt, MIN, 9_000 ether));
         unbondAmt = uint96(bound(unbondAmt, 1, stakeAmt));
-        bps = uint16(bound(bps, 1, 10_000));
+        reports = uint8(bound(reports, 0, 5));
 
         _register(alice, stakeAmt);
-        if (stakeAmt - unbondAmt == 0 || stakeAmt - unbondAmt >= MIN) {
+        _guard(alice, carol);
+        if (stakeAmt - unbondAmt >= MIN) {
             vm.prank(alice);
             staking.requestUnbond(unbondAmt);
         }
-        vm.prank(owner);
-        try staking.slash(alice, bps, bytes32(0)) {} catch {}
+        for (uint256 i; i < reports; i++) {
+            vm.warp(block.timestamp + WINDOW + 1);
+            vm.prank(dave);
+            staking.reportMissedHeartbeat(alice);
+        }
 
         GuardianStaking.Guardian memory g = staking.getGuardian(alice);
         assertEq(token.balanceOf(address(staking)), uint256(g.stake) + g.unbonding);
-        assertEq(token.balanceOf(address(staking)) + token.balanceOf(treasury), stakeAmt);
+        assertEq(token.balanceOf(address(staking)) + token.balanceOf(dave) + token.balanceOf(BURN), stakeAmt);
     }
 }

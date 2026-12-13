@@ -55,7 +55,7 @@ footer{padding:40px 0;color:#8F8D83;font-size:12px}
 <p class="warn mono">TESTNET PROTOTYPE · UNAUDITED · Robinhood Chain Testnet (46630). tVNTM is a test token with no value. Never send real funds here.</p>
 
 <h1>Stake to <em>guard.</em></h1>
-<p class="lead">Bond tVNTM, publish your ML-KEM key and stay online to guard recovery shares for vaults. Vault owners pick a guardian at random and pay it for its work. Guardians that misbehave can be slashed.</p>
+<p class="lead">Bond tVNTM, publish your ML-KEM key and stay online to guard recovery shares for vaults. Vault owners pick a guardian at random and pay it for its work. There is no owner: nobody can change the rules or touch your stake. A guardian that goes silent while guarding a vault can be reported by anyone.</p>
 
 <section id="view-connect" class="card">
 <h2>Connect a wallet to start</h2>
@@ -65,7 +65,7 @@ footer{padding:40px 0;color:#8F8D83;font-size:12px}
 
 <section id="view-deploy" class="card" hidden>
 <h2>Deploy the prototype</h2>
-<p class="muted">No contracts are set for this page yet. Deploy TestVNTM and GuardianStaking from your wallet: two transactions on testnet. Your wallet becomes owner, slasher and treasury. Min stake 1,000 tVNTM, unbonding 3 days, heartbeat window 24 hours, protocol fee 10%.</p>
+<p class="muted">No contracts are set for this page yet. Deploy TestVNTM and GuardianStaking from your wallet: two transactions on testnet. The contract has no owner and its rules are fixed forever. Your wallet only receives the 10% protocol share of vault fees. Min stake 1,000 tVNTM, unbonding 3 days, heartbeat window 24 hours, 5% penalty per missed window (half to the reporter, half burned).</p>
 <div class="actions"><button class="btn accent" id="btn-deploy" type="button">DEPLOY CONTRACTS</button></div>
 </section>
 
@@ -78,6 +78,7 @@ footer{padding:40px 0;color:#8F8D83;font-size:12px}
 <div class="row"><span>Guardians</span><span id="s-count">—</span></div>
 <div class="row"><span>Unbonding period</span><span id="s-unbond">—</span></div>
 <div class="row"><span>Heartbeat window</span><span id="s-window">—</span></div>
+<div class="row"><span>Missed heartbeat</span><span id="s-penalty">—</span></div>
 <div class="row"><span>Your tVNTM</span><span id="s-balance">—</span></div>
 </div>
 <div class="actions"><button class="btn ghost" id="btn-faucet" type="button">GET 10,000 tVNTM</button></div>
@@ -116,7 +117,7 @@ footer{padding:40px 0;color:#8F8D83;font-size:12px}
 
 <div class="card">
 <h2>Withdraw</h2>
-<p class="muted">Unbonded tokens can be withdrawn once the unbonding period ends. They stay slashable until then.</p>
+<p class="muted">Unbonded tokens can be withdrawn once the unbonding period ends, with no approval from anyone. A missed-heartbeat penalty can still reach them until then.</p>
 <div class="actions"><button class="btn ghost" id="btn-withdraw" type="button" disabled>WITHDRAW</button></div>
 </div>
 
@@ -131,6 +132,15 @@ footer{padding:40px 0;color:#8F8D83;font-size:12px}
 <label class="label" for="in-fee">PAY YOUR GUARDIAN</label>
 <div class="field" style="margin-top:8px"><input id="in-fee" inputmode="decimal" placeholder="10"><button class="btn" id="btn-fee" type="button">PAY</button></div>
 </div>
+</div>
+</div>
+
+<div class="grid">
+<div class="card">
+<h2>Report a late guardian</h2>
+<p class="muted">A guardian that guards a vault and misses its heartbeat window loses 5% of its bond. Whoever reports it first gets half of that; the rest is burned.</p>
+<div class="row"><span>Status</span><span id="r-late">—</span></div>
+<div class="actions"><button class="btn accent" id="btn-report" type="button" disabled>REPORT</button></div>
 </div>
 </div>
 
