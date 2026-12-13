@@ -1,6 +1,6 @@
 # Vantum
 
-Landing page for Vantum ($VNTM), a post-quantum self-custody vault on Elysium.
+Landing page for Vantum ($VANTUM), a post-quantum self-custody vault on Elysium.
 
 It is a single static page with no build step: `index.html` plus the `assets/` folder.
 
@@ -19,7 +19,7 @@ Works on any static host: GitHub Pages, Vercel, Netlify or Cloudflare Pages. Poi
 ## Still to fill in
 
 - `[LAUNCHPAD]`, `[TOTAL SUPPLY]` and `[CONTRACT ADDRESS]` in the Token section, once the token is live on Elysium
-- Link for Buy $VNTM (it currently points to `#access`)
+- Link for Buy $VANTUM (it currently points to `#access`)
 
 ## Brand files
 
