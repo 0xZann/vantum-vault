@@ -1,26 +1,16 @@
 import { createAppKit } from '@reown/appkit'
-import { defineChain } from '@reown/appkit/networks'
+import { base } from '@reown/appkit/networks'
 import { WagmiAdapter } from '@reown/appkit-adapter-wagmi'
 
 const projectId = 'cd37bd6b86ac229c8cab7c3b8530d576'
 
-const elysium = defineChain({
-  id: 99901,
-  caipNetworkId: 'eip155:99901',
-  chainNamespace: 'eip155',
-  name: 'Elysium',
-  nativeCurrency: { name: 'HYPE', symbol: 'HYPE', decimals: 18 },
-  rpcUrls: { default: { http: ['https://rpc.elysium.kinetiq.xyz'] } },
-  blockExplorers: { default: { name: 'Elysium Explorer', url: 'https://elysium.kinetiq.xyz/explorer' } }
-})
-
-const networks = [elysium]
+const networks = [base]
 const wagmiAdapter = new WagmiAdapter({ projectId, networks })
 
 const modal = createAppKit({
   adapters: [wagmiAdapter],
   networks,
-  defaultNetwork: elysium,
+  defaultNetwork: base,
   projectId,
   metadata: {
     name: 'Vantum',
