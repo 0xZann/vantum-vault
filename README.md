@@ -35,3 +35,16 @@ npx esbuild src/wallet.js --bundle --format=esm --splitting --minify --target=es
 ```
 
 Add `vantum.fun` to the allowed domains of the project in the Reown dashboard.
+
+## Stake to Guard prototype (testnet)
+
+A hidden page at `/stake` (not linked from the site, `noindex`) runs the Stake to Guard prototype on Robinhood Chain Testnet (chain ID 46630) with a valueless test token, tVNTM.
+
+- `contracts/` holds the Solidity: `GuardianStaking.sol` (bond, heartbeat, assignment, fees, unbonding, slashing) and `TestVNTM.sol` (test token with a daily faucet). Unaudited prototype, testnet only.
+- Tests: `cd contracts && npm i && forge test`
+- Deploy: either press Deploy on `/stake` with a connected wallet, or `forge script script/Deploy.s.sol --rpc-url https://rpc.testnet.chain.robinhood.com --broadcast --interactives 1`
+- After deploying, put the two addresses in `src/stake-config.js` and rebuild `assets/stake/`:
+
+```bash
+npx esbuild src/stake.js --bundle --format=esm --splitting --minify --target=es2020 --outdir=assets/stake --chunk-names=c-[hash]
+```
