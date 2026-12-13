@@ -16,6 +16,10 @@ npx serve .
 
 Works on any static host: GitHub Pages, Vercel, Netlify or Cloudflare Pages. Point the host at the repository root.
 
+## Site settings
+
+Edit `site-config.js` to set the contract address, buy link, launchpad and total supply. Empty values show "Announced at launch" and a disabled "BUY $VANTUM · SOON" button. Commit and Vercel redeploys.
+
 ## Still to fill in
 
 - `[LAUNCHPAD]`, `[TOTAL SUPPLY]` and `[CONTRACT ADDRESS]` in the Token section, once the token is live on Elysium
