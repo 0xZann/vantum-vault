@@ -3,16 +3,16 @@
 // "Announced at launch" (or "SOON" on the buy button).
 window.VANTUM_CONFIG = {
   // Token contract address on Elysium, for example '0x1234...abcd'
-  contractAddress: '',
+  contractAddress: '0x0504a7392b68e9DB965eaC883fFA003b6Db9D2d4',
 
   // Link to the $VANTUM page on the launchpad, for example 'https://...'
   buyUrl: '',
 
   // Launchpad name, for example 'Montra'
-  launchpad: '',
+  launchpad: 'Montra',
 
   // Total supply as text, for example '1,000,000,000'
   totalSupply: '',
   // Dev wallet address (0x...). Shows links to it and to the burn address so anyone can check the burns.
-  devWallet: ''
+  devWallet: '0xfeDFfbFe34b96a9F4Ce040118C8a1C8Ba241714C'
 }
