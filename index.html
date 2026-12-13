@@ -68,7 +68,7 @@ html.lenis,html.lenis body{height:auto}html.lenis{scroll-behavior:auto!important
 <a href="#token" style="text-decoration: none">Token</a>
 <a href="#faq" style="text-decoration: none">FAQ</a>
 </nav>
-<a href="#access" class="kcta" style="font-family: 'JetBrains Mono', monospace; font-size: 13px; text-decoration: none; color: #050605; background: #E9E5D9; padding: 0 18px; white-space: nowrap; flex-shrink: 0; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 10px"><span style="width: 7px; height: 7px; border-radius: 50%; background: var(--accent)"></span>CONNECT WALLET</a>
+<a href="#access" class="kcta" data-wallet="true" style="font-family: 'JetBrains Mono', monospace; font-size: 13px; text-decoration: none; color: #050605; background: #E9E5D9; padding: 0 18px; white-space: nowrap; flex-shrink: 0; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 10px"><span style="width: 7px; height: 7px; border-radius: 50%; background: var(--accent)"></span><span data-wallet-label="true">CONNECT WALLET</span></a>
 </header>
 
 <section id="top" style="max-width: 1320px; margin: 0 auto; padding: 40px clamp(16px, 4vw, 48px) 32px; display: flex; flex-wrap: wrap; gap: 32px; align-items: stretch">
@@ -242,6 +242,7 @@ html.lenis,html.lenis body{height:auto}html.lenis{scroll-behavior:auto!important
 </div>
 </div>
 <script src="assets/lenis.min.js"></script>
+<script type="module" src="assets/wallet/wallet.js"></script>
 <script>
 (function(){
 var ACCENT=getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()||'#FF6B2C';

@@ -19,8 +19,19 @@ Works on any static host: GitHub Pages, Vercel, Netlify or Cloudflare Pages. Poi
 ## Still to fill in
 
 - `[TOTAL SUPPLY]` and `[CONTRACT ADDRESS]` in the Token section, once the token is live on Pons V2
-- Links for Buy $VNTM and Connect Wallet (they currently point to `#access`)
+- Link for Buy $VNTM (it currently points to `#access`)
 
 ## Brand files
 
 `brand/` holds the token logo, profile picture, X banner and the logo in SVG and transparent PNG.
+
+## Wallet connect
+
+Connect Wallet uses Reown AppKit on Robinhood Chain (chain ID 4663). The source is `src/wallet.js`; the built files in `assets/wallet/` come from it:
+
+```bash
+npm i @reown/appkit @reown/appkit-adapter-wagmi wagmi viem @tanstack/query-core esbuild
+npx esbuild src/wallet.js --bundle --format=esm --splitting --minify --target=es2020 --outdir=assets/wallet --chunk-names=c-[hash]
+```
+
+Add `vantum.fun` to the allowed domains of the project in the Reown dashboard.
