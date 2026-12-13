@@ -12,7 +12,7 @@ window.VANTUM_CONFIG = {
   launchpad: 'Montra',
 
   // Total supply as text, for example '1,000,000,000'
-  totalSupply: '',
+  totalSupply: '1,000,000,000',
   // Dev wallet address (0x...). Shows links to it and to the burn address so anyone can check the burns.
   devWallet: '0xfeDFfbFe34b96a9F4Ce040118C8a1C8Ba241714C'
 }
