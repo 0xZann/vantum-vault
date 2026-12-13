@@ -1,6 +1,6 @@
 # Vantum
 
-Landing page for Vantum ($VNTM), a post-quantum self-custody vault on Robinhood Chain, fair launched on Pons V2.
+Landing page for Vantum ($VNTM), a post-quantum self-custody vault on Elysium.
 
 It is a single static page with no build step: `index.html` plus the `assets/` folder.
 
@@ -18,7 +18,7 @@ Works on any static host: GitHub Pages, Vercel, Netlify or Cloudflare Pages. Poi
 
 ## Still to fill in
 
-- `[TOTAL SUPPLY]` and `[CONTRACT ADDRESS]` in the Token section, once the token is live on Pons V2
+- `[LAUNCHPAD]`, `[TOTAL SUPPLY]` and `[CONTRACT ADDRESS]` in the Token section, once the token is live on Elysium
 - Link for Buy $VNTM (it currently points to `#access`)
 
 ## Brand files
@@ -27,7 +27,7 @@ Works on any static host: GitHub Pages, Vercel, Netlify or Cloudflare Pages. Poi
 
 ## Wallet connect
 
-Connect Wallet uses Reown AppKit on Robinhood Chain (chain ID 4663). The source is `src/wallet.js`; the built files in `assets/wallet/` come from it:
+Connect Wallet uses Reown AppKit on Elysium (chain ID 99901, gas in HYPE). The source is `src/wallet.js`; the built files in `assets/wallet/` come from it:
 
 ```bash
 npm i @reown/appkit @reown/appkit-adapter-wagmi wagmi viem @tanstack/query-core esbuild

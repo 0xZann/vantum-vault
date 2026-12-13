@@ -4,23 +4,23 @@ import { WagmiAdapter } from '@reown/appkit-adapter-wagmi'
 
 const projectId = 'cd37bd6b86ac229c8cab7c3b8530d576'
 
-const robinhoodChain = defineChain({
-  id: 4663,
-  caipNetworkId: 'eip155:4663',
+const elysium = defineChain({
+  id: 99901,
+  caipNetworkId: 'eip155:99901',
   chainNamespace: 'eip155',
-  name: 'Robinhood Chain',
-  nativeCurrency: { name: 'Ether', symbol: 'ETH', decimals: 18 },
-  rpcUrls: { default: { http: ['https://rpc.mainnet.chain.robinhood.com'] } },
-  blockExplorers: { default: { name: 'Blockscout', url: 'https://robinhoodchain.blockscout.com' } }
+  name: 'Elysium',
+  nativeCurrency: { name: 'HYPE', symbol: 'HYPE', decimals: 18 },
+  rpcUrls: { default: { http: ['https://rpc.elysium.kinetiq.xyz'] } },
+  blockExplorers: { default: { name: 'Elysium Explorer', url: 'https://elysium.kinetiq.xyz/explorer' } }
 })
 
-const networks = [robinhoodChain]
+const networks = [elysium]
 const wagmiAdapter = new WagmiAdapter({ projectId, networks })
 
 const modal = createAppKit({
   adapters: [wagmiAdapter],
   networks,
-  defaultNetwork: robinhoodChain,
+  defaultNetwork: elysium,
   projectId,
   metadata: {
     name: 'Vantum',
