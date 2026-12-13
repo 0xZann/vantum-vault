@@ -32,12 +32,12 @@ const modal = createAppKit({
   themeMode: 'dark',
   themeVariables: {
     '--apkt-accent': '#FF6B2C',
-    '--apkt-border-radius-master': '0px',
-    '--apkt-font-family': '"JetBrains Mono", ui-monospace, monospace',
+    '--apkt-border-radius-master': '4px',
+    '--apkt-font-family': '"Inter Tight", system-ui, sans-serif',
     '--apkt-z-index': 200,
     '--w3m-accent': '#FF6B2C',
-    '--w3m-border-radius-master': '0px',
-    '--w3m-font-family': '"JetBrains Mono", ui-monospace, monospace',
+    '--w3m-border-radius-master': '4px',
+    '--w3m-font-family': '"Inter Tight", system-ui, sans-serif',
     '--w3m-z-index': 200
   }
 })
