@@ -6,7 +6,7 @@ window.VANTUM_CONFIG = {
   contractAddress: '0x0504a7392b68e9DB965eaC883fFA003b6Db9D2d4',
 
   // Link to the $VANTUM page on the launchpad, for example 'https://...'
-  buyUrl: '',
+  buyUrl: 'https://montramarkets.xyz/token/0x0504a7392b68e9db965eac883ffa003b6db9d2d4',
 
   // Launchpad name, for example 'Montra'
   launchpad: 'Montra',
