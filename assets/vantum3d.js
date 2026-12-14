@@ -263,9 +263,9 @@
   }
 
   // ---------- header logo ----------
-  var hl = document.querySelector('header .klogo'), hs = hl && hl.querySelector('svg');
+  var hl = document.querySelector('header .klogo, header a.logo'), hs = hl && hl.querySelector('svg');
   if (hl && hs) {
-    var sz = (window.matchMedia && matchMedia('(max-width:760px)').matches) ? 26 : 30;
+    var sz = parseInt(hs.getAttribute('width'), 10) || 30; if (window.matchMedia && matchMedia('(max-width:760px)').matches) sz = Math.min(sz, 26);
     var lc = document.createElement('canvas'); lc.setAttribute('aria-hidden', 'true');
     lc.style.cssText = 'width:' + (sz + 8) + 'px;height:' + (sz + 8) + 'px;display:block;margin:-4px';
     var hspin = 0, hlast = 0;
