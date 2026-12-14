@@ -231,7 +231,8 @@
   var th = document.querySelector('#token h2');
   if (th) {
     var wrap = document.createElement('div'); wrap.setAttribute('aria-hidden', 'true');
-    wrap.style.cssText = 'flex:0 0 auto;width:clamp(150px,18vw,230px);aspect-ratio:1;margin:-30px 0 -20px;order:2';
+    var big = document.body && document.body.getAttribute('data-page') === 'token';
+    wrap.style.cssText = big ? 'flex:0 0 auto;width:clamp(220px,30vw,400px);aspect-ratio:1;margin:-40px 0 -30px;order:2' : 'flex:0 0 auto;width:clamp(150px,18vw,230px);aspect-ratio:1;margin:-30px 0 -20px;order:2';
     var cc = document.createElement('canvas'); cc.style.cssText = 'width:100%;height:100%;display:block'; wrap.appendChild(cc);
     if (th.nextElementSibling) th.nextElementSibling.style.order = '3';
     th.parentNode.insertBefore(wrap, th.nextSibling);
