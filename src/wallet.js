@@ -29,11 +29,11 @@ const modal = createAppKit({
   features: { analytics: false, email: false, socials: false, swaps: false, onramp: false, history: false },
   themeMode: 'dark',
   themeVariables: {
-    '--apkt-accent': '#FF6B2C',
+    '--apkt-accent': '#0052FF',
     '--apkt-border-radius-master': '4px',
     '--apkt-font-family': '"Inter Tight", system-ui, sans-serif',
     '--apkt-z-index': 200,
-    '--w3m-accent': '#FF6B2C',
+    '--w3m-accent': '#0052FF',
     '--w3m-border-radius-master': '4px',
     '--w3m-font-family': '"Inter Tight", system-ui, sans-serif',
     '--w3m-z-index': 200
