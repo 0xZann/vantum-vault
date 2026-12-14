@@ -22,6 +22,7 @@ const modal = createAppKit({
   adapters: [wagmiAdapter],
   networks,
   defaultNetwork: robinhood,
+  chainImages: { 4663: 'https://vantum.fun/assets/robinhood-chain-96.png' },
   projectId,
   metadata: {
     name: 'Vantum',
