@@ -24,6 +24,9 @@
     if (home) { try { history.pushState({}, '', href === '/' ? '/' : href); } catch (err) {} }
   });
   window.addEventListener('popstate', function () { var el = target(location.pathname); if (el) go(el, true); });
+  // Old links like vantum.fun/#threat become vantum.fun/threat.
+  var h = (location.hash || '').slice(1);
+  if (home && SECTIONS.indexOf(h) > -1) { try { history.replaceState({}, '', '/' + h); } catch (e) {} }
   // Deep link on load (vantum.fun/faq): jump there once the layout is ready.
   var first = home && location.pathname !== '/' ? target(location.pathname) : null;
   if (first) {
