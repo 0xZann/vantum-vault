@@ -247,6 +247,7 @@ html.lenis,html.lenis body{height:auto}html.lenis{scroll-behavior:auto!important
 </div>
 <script src="site-config.js"></script>
 <script src="assets/lenis.min.js"></script>
+<script src="assets/vantum3d.js"></script>
 <script type="module" src="assets/wallet/wallet.js"></script>
 <script>
 (function(){
@@ -349,12 +350,12 @@ h.addEventListener('pointerleave',function(){V.tmx=0;V.tmy=0;});
 var bs=document.getElementById('btnSuper'),bc=document.getElementById('btnCollapse'),lab=document.getElementById('stateLabel');
 function setMode(c){V.state.collapsed=c;lab.textContent=c?'STATE: SEALED':'STATE: SUPERPOSED';
  bs.style.background=c?'transparent':'#E9E5D9';bs.style.color=c?'#B9B6AB':'#050605';
- bc.style.background=c?ACCENT:'transparent';bc.style.color=c?'#050605':'#B9B6AB';}
+ bc.style.background=c?ACCENT:'transparent';bc.style.color=c?'#050605':'#B9B6AB';try{window.dispatchEvent(new CustomEvent('vantum:mode',{detail:c}))}catch(e){}}
 bs.addEventListener('click',function(){setMode(false)});bc.addEventListener('click',function(){setMode(true)});
 V.t0=performance.now();var slow=false;try{slow=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
 V.speed=slow?0.15:1;
 var heroVis=true;try{new IntersectionObserver(function(es){heroVis=es[0].isIntersecting},{rootMargin:'100px'}).observe(h)}catch(e){}
-(function loop(){V.drawBg();if(heroVis)V.draw();requestAnimationFrame(loop)})();
+(function loop(){V.drawBg();if(heroVis&&!window.__v3dHero)V.draw();requestAnimationFrame(loop)})();
 var T0=performance.now(),items=document.querySelectorAll('header, #top > div, section:not(#top) :is(h2,h3,p,details,a,[aria-hidden="true"]), #token [style*="justify-content: space-between; gap: 16px; padding: 16px 0"], #token [style*="align-items: baseline"]');
 if(slow||!('IntersectionObserver' in window)){}else{items.forEach(function(el){el.classList.add('rv')});
  var io=new IntersectionObserver(function(es){var n=0;es.forEach(function(en){if(!en.isIntersecting)return;var el=en.target,base=Math.max(0,1850-(performance.now()-T0));el.style.transitionDelay=(base+Math.min(n++,6)*80)+'ms';el.classList.add('in');io.unobserve(el)})},{rootMargin:'0px 0px -8% 0px'});
