@@ -246,10 +246,39 @@
     })) wrap.remove();
   }
 
+  // ---------- intro (page-load doors) ----------
+  var ki = document.querySelector('.kintro'), kis = ki && ki.querySelector('svg.kilogo');
+  if (ki && kis && !reduce) {
+    var ic = document.createElement('canvas'); ic.className = 'kilogo'; ic.setAttribute('aria-hidden', 'true');
+    ic.style.cssText = 'width:240px;height:240px;display:block';
+    if (addView(ic, ki, function (t, p, v) {
+      if (t > 3.1) { v.dead = true; }
+      var split = eio(seg(t, 1.8, 2.55)), turn = -.35 * (1 - eio(seg(t, 0, 1.7)));
+      var B = M.chain(M.RY(turn), M.RX(.06), M.S(.82));
+      var o = logoObjs(M.chain(B, M.T(-.55 * split, -.3 * split, 0)), seg(t, .15, .85), 0)
+        .concat(logoObjs(M.chain(B, M.T(.55 * split, .3 * split, 0)), 0, seg(t, .55, 1.2)));
+      return { t: t, objs: o, envRot: 3, sweep: -1.4 + 2.8 * eio(seg(t, .9, 1.9)), cam: { eye: [0, 0, 6.4], tgt: [0, 0, 0], fov: 30 } };
+    })) { ki.replaceChild(ic, kis); }
+  }
+
+  // ---------- header logo ----------
+  var hl = document.querySelector('header .klogo'), hs = hl && hl.querySelector('svg');
+  if (hl && hs) {
+    var sz = (window.matchMedia && matchMedia('(max-width:760px)').matches) ? 26 : 30;
+    var lc = document.createElement('canvas'); lc.setAttribute('aria-hidden', 'true');
+    lc.style.cssText = 'width:' + (sz + 8) + 'px;height:' + (sz + 8) + 'px;display:block;margin:-4px';
+    var hspin = 0, hlast = 0;
+    if (addView(lc, hl, function (t, p, v) {
+      var dt = Math.min(.05, t - hlast); hlast = t; if (p.over && !reduce) hspin += dt * 5; else hspin = lerp(hspin, Math.round(hspin / (Math.PI * 2)) * Math.PI * 2, .08);
+      var B = M.chain(M.RY((reduce ? -.3 : Math.sin(t * .7) * .4) + hspin), M.RX(.05), M.S(.95));
+      return { t: t, objs: logoObjs(B, 1, 1), envRot: 3 + t * .05, sweep: -1.5 + 3 * ((t * .18) % 1), cam: { eye: [0, 0, 6.2], tgt: [0, 0, 0], fov: 26 } };
+    })) { hl.replaceChild(lc, hs); }
+  }
+
   // ---------- loop ----------
   function frame() {
     var t = (performance.now() - T0) / 1000;
-    for (var i = 0; i < views.length; i++) { var v = views[i]; if (!v.visible) continue; v.ptr.step(reduce ? 1 : .08);
+    for (var i = 0; i < views.length; i++) { var v = views[i]; if (!v.visible || v.dead) continue; v.ptr.step(reduce ? 1 : .08);
       try { v.E.render(v.scene(t, v.ptr, v)); } catch (e) { v.visible = false; } }
     if (!reduce) requestAnimationFrame(frame);
   }
