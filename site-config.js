@@ -2,7 +2,7 @@
 // site updates itself on the next deploy. Leave a value empty ('') to show
 // "Announced at launch" (or "SOON" on the buy button).
 window.VANTUM_CONFIG = {
-  // Token contract address on Base, for example '0x1234...abcd'
+  // Token contract address on Robinhood Chain, for example '0x1234...abcd'
   contractAddress: '',
 
   // Link to the $VANTUM page on the launchpad, for example 'https://...'
