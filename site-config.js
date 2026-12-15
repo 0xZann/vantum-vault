@@ -3,7 +3,7 @@
 // "Announced at launch" (or "SOON" on the buy button).
 window.VANTUM_CONFIG = {
   // Token contract address on Robinhood Chain, for example '0x1234...abcd'
-  contractAddress: '',
+  contractAddress: '0x6014d7622493748746787ae8d02b61758381a220',
 
   // Link to the $VANTUM page on the launchpad, for example 'https://...'
   buyUrl: '',
