@@ -25,6 +25,20 @@
 <meta name="twitter:image" content="https://vantum.fun/assets/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="assets/transition.js"></script>
+<style>
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:kvtOut .3s cubic-bezier(.4,0,.2,1) both}
+::view-transition-new(root){animation:kvtIn .55s cubic-bezier(.2,.7,.2,1) both}
+::view-transition-group(kheader){animation-duration:.45s}
+@keyframes kvtOut{to{opacity:0;transform:scale(.985);filter:blur(6px)}}
+@keyframes kvtIn{from{opacity:0;transform:translateY(18px);filter:blur(8px)}}
+header{view-transition-name:kheader}
+html.kenter body{animation:kvtIn .55s cubic-bezier(.2,.7,.2,1) both}
+html.kleave body{transition:opacity .26s,filter .26s,transform .26s;opacity:0;filter:blur(6px);transform:scale(.985)}
+html.kskip .kintro{display:none!important}
+@media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root),::view-transition-group(kheader){animation:none}}
+</style>
 <style>
 html,body{margin:0;background:#050605;overflow-x:hidden;max-width:100%}
 @media (max-width:760px){.knav{order:3;flex-basis:100%;gap:18px!important;font-size:13px!important}.kcta{order:2;font-size:11px!important;padding:0 12px!important;gap:7px!important}.kword{font-size:14px!important;letter-spacing:.18em!important}.ksub{font-size:10px!important;margin-left:6px!important}.klogo{gap:9px!important}.klogo svg{width:26px;height:26px}.khint{display:none}}
@@ -340,9 +354,9 @@ V.t0=performance.now();var slow=false;try{slow=matchMedia('(prefers-reduced-moti
 V.speed=slow?0.15:1;
 var heroVis=true;try{new IntersectionObserver(function(es){heroVis=es[0].isIntersecting},{rootMargin:'100px'}).observe(h)}catch(e){}
 (function loop(){V.drawBg();if(heroVis&&!window.__v3dHero)V.draw();requestAnimationFrame(loop)})();
-var T0=performance.now(),items=document.querySelectorAll('header, #top > div, section:not(#top) :is(h2,h3,p,details,a,[aria-hidden="true"]), #token [style*="justify-content: space-between; gap: 16px; padding: 16px 0"], #token [style*="align-items: baseline"]');
+var IB=(document.querySelector('.kintro')&&!document.documentElement.classList.contains('kskip'))?1850:120;var T0=performance.now(),items=document.querySelectorAll('header, #top > div, section:not(#top) :is(h2,h3,p,details,a,[aria-hidden="true"]), #token [style*="justify-content: space-between; gap: 16px; padding: 16px 0"], #token [style*="align-items: baseline"]');
 if(slow||!('IntersectionObserver' in window)){}else{items.forEach(function(el){el.classList.add('rv')});
- var io=new IntersectionObserver(function(es){var n=0;es.forEach(function(en){if(!en.isIntersecting)return;var el=en.target,base=Math.max(0,1850-(performance.now()-T0));el.style.transitionDelay=(base+Math.min(n++,6)*80)+'ms';el.classList.add('in');io.unobserve(el)})},{rootMargin:'0px 0px -8% 0px'});
+ var io=new IntersectionObserver(function(es){var n=0;es.forEach(function(en){if(!en.isIntersecting)return;var el=en.target,base=Math.max(0,IB-(performance.now()-T0));el.style.transitionDelay=(base+Math.min(n++,6)*80)+'ms';el.classList.add('in');io.unobserve(el)})},{rootMargin:'0px 0px -8% 0px'});
  items.forEach(function(el){io.observe(el)});}
 if(window.Lenis&&!slow){var lenis=new Lenis({duration:1.15,anchors:true,smoothWheel:true});window.__lenis=lenis;(function r(t){lenis.raf(t);requestAnimationFrame(r)})(performance.now());}
 })();
@@ -362,7 +376,7 @@ document.querySelectorAll('[data-buy]').forEach(function(a){var l=a.querySelecto
 (function(){var b=document.querySelector('.kburger'),m=document.getElementById('kmenu');if(!b||!m)return;var x=m.querySelector('.kmenu-x');
 function set(o){m.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');m.setAttribute('aria-hidden',o?'false':'true');document.documentElement.style.overflow=o?'hidden':'';try{if(window.__lenis){o?__lenis.stop():__lenis.start()}}catch(e){}if(o&&x)x.focus();else if(!o)b.focus({preventScroll:true})}
 b.addEventListener('click',function(){set(true)});if(x)x.addEventListener('click',function(){set(false)});
-m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){set(false)})});
+m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){var h=a.getAttribute('href');if(h&&h.charAt(0)==='/'&&h!==location.pathname){m.style.transition='none';}set(false)})});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('open'))set(false)});})();
 </script>
 <script src="assets/routes.js"></script>

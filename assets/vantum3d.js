@@ -192,7 +192,8 @@
     hc.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y';
     hero.insertBefore(hc, cv.nextSibling);
     var ok = addView(hc, hero, function (t, p, v) {
-      var start = reduce ? -10 : 1.9; // after the page intro doors open
+      var skip = document.documentElement.classList.contains('kskip');
+      var start = reduce ? -10 : (skip ? .1 : 1.9); // after the page intro doors open (or right away when the intro is skipped)
       var lt = t - start;
       mode.k = lerp(mode.k, mode.collapsed ? 1 : 0, reduce ? 1 : .06);
       var idle = reduce ? 0 : Math.sin(t * .45) * .3;
@@ -249,7 +250,7 @@
 
   // ---------- intro (page-load doors) ----------
   var ki = document.querySelector('.kintro'), kis = ki && ki.querySelector('svg.kilogo');
-  if (ki && kis && !reduce) {
+  if (ki && kis && !reduce && !document.documentElement.classList.contains('kskip')) {
     var ic = document.createElement('canvas'); ic.className = 'kilogo'; ic.setAttribute('aria-hidden', 'true');
     ic.style.cssText = 'width:240px;height:240px;display:block';
     if (addView(ic, ki, function (t, p, v) {
