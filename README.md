@@ -2,11 +2,11 @@
 
 Landing page for Vantum ($VANTUM), a post-quantum self-custody vault on Robinhood Chain.
 
-It is a single static page with no build step: `index.html` plus the `assets/` folder.
+It is a single static page with no build step: `home.html` (served at /home; / redirects there), `token.html`, `vault.html` and the `assets/` folder.
 
 ## Run locally
 
-Live at https://vantum.fun. Open `index.html` in a browser, or serve the folder:
+Live at https://vantum.fun. Open `home.html` in a browser, or serve the folder:
 
 ```bash
 npx serve .
