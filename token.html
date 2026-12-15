@@ -28,6 +28,8 @@
 <script src="assets/transition.js"></script>
 <style>
 @view-transition{navigation:auto}
+::view-transition-image-pair(root){isolation:auto}
+::view-transition-old(root),::view-transition-new(root){mix-blend-mode:normal}
 ::view-transition-old(root){animation:kvtOut .22s ease-out both}
 ::view-transition-new(root){animation:kvtIn .38s cubic-bezier(.25,.1,.25,1) both}
 ::view-transition-group(kheader){animation-duration:.3s}
