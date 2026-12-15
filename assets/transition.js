@@ -12,7 +12,7 @@
     if (vt || reduce || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     var a = e.target.closest && e.target.closest('a[href]'); if (!a || a.target === '_blank' || a.hasAttribute('data-wallet')) return;
     var href = a.getAttribute('href'); if (PAGES.indexOf(href) < 0 || href === location.pathname) return;
-    e.preventDefault(); d.classList.add('kleave'); setTimeout(function () { location.href = href; }, 260);
+    e.preventDefault(); d.classList.add('kleave'); setTimeout(function () { location.href = href; }, 200);
   });
   window.addEventListener('pageshow', function (e) { if (e.persisted) d.classList.remove('kleave'); });
 })();

@@ -14,14 +14,14 @@
 <script src="assets/transition.js"></script>
 <style>
 @view-transition{navigation:auto}
-::view-transition-old(root){animation:kvtOut .3s cubic-bezier(.4,0,.2,1) both}
-::view-transition-new(root){animation:kvtIn .55s cubic-bezier(.2,.7,.2,1) both}
-::view-transition-group(kheader){animation-duration:.45s}
-@keyframes kvtOut{to{opacity:0;transform:scale(.985);filter:blur(6px)}}
-@keyframes kvtIn{from{opacity:0;transform:translateY(18px);filter:blur(8px)}}
-header{view-transition-name:kheader}
-html.kenter body{animation:kvtIn .55s cubic-bezier(.2,.7,.2,1) both}
-html.kleave body{transition:opacity .26s,filter .26s,transform .26s;opacity:0;filter:blur(6px);transform:scale(.985)}
+::view-transition-old(root){animation:kvtOut .22s ease-out both}
+::view-transition-new(root){animation:kvtIn .38s cubic-bezier(.25,.1,.25,1) both}
+::view-transition-group(kheader){animation-duration:.3s}
+@keyframes kvtOut{to{opacity:0}}
+@keyframes kvtIn{from{opacity:0}}
+
+html.kenter body{animation:kvtIn .38s ease both}
+html.kleave body{transition:opacity .2s ease;opacity:0}
 html.kskip .kintro{display:none!important}
 @media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root),::view-transition-group(kheader){animation:none}}
 </style>

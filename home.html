@@ -28,14 +28,14 @@
 <script src="assets/transition.js"></script>
 <style>
 @view-transition{navigation:auto}
-::view-transition-old(root){animation:kvtOut .3s cubic-bezier(.4,0,.2,1) both}
-::view-transition-new(root){animation:kvtIn .55s cubic-bezier(.2,.7,.2,1) both}
-::view-transition-group(kheader){animation-duration:.45s}
-@keyframes kvtOut{to{opacity:0;transform:scale(.985);filter:blur(6px)}}
-@keyframes kvtIn{from{opacity:0;transform:translateY(18px);filter:blur(8px)}}
+::view-transition-old(root){animation:kvtOut .22s ease-out both}
+::view-transition-new(root){animation:kvtIn .38s cubic-bezier(.25,.1,.25,1) both}
+::view-transition-group(kheader){animation-duration:.3s}
+@keyframes kvtOut{to{opacity:0}}
+@keyframes kvtIn{from{opacity:0}}
 header{view-transition-name:kheader}
-html.kenter body{animation:kvtIn .55s cubic-bezier(.2,.7,.2,1) both}
-html.kleave body{transition:opacity .26s,filter .26s,transform .26s;opacity:0;filter:blur(6px);transform:scale(.985)}
+html.kenter body{animation:kvtIn .38s ease both}
+html.kleave body{transition:opacity .2s ease;opacity:0}
 html.kskip .kintro{display:none!important}
 @media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root),::view-transition-group(kheader){animation:none}}
 </style>
@@ -355,7 +355,7 @@ V.speed=slow?0.15:1;
 var heroVis=true;try{new IntersectionObserver(function(es){heroVis=es[0].isIntersecting},{rootMargin:'100px'}).observe(h)}catch(e){}
 (function loop(){V.drawBg();if(heroVis&&!window.__v3dHero)V.draw();requestAnimationFrame(loop)})();
 var IB=(document.querySelector('.kintro')&&!document.documentElement.classList.contains('kskip'))?1850:120;var T0=performance.now(),items=document.querySelectorAll('header, #top > div, section:not(#top) :is(h2,h3,p,details,a,[aria-hidden="true"]), #token [style*="justify-content: space-between; gap: 16px; padding: 16px 0"], #token [style*="align-items: baseline"]');
-if(slow||!('IntersectionObserver' in window)){}else{items.forEach(function(el){el.classList.add('rv')});
+if(slow||!('IntersectionObserver' in window)){}else{var SK=document.documentElement.classList.contains('kskip');items.forEach(function(el){if(SK&&el.getBoundingClientRect().top<innerHeight)return;el.classList.add('rv')});
  var io=new IntersectionObserver(function(es){var n=0;es.forEach(function(en){if(!en.isIntersecting)return;var el=en.target,base=Math.max(0,IB-(performance.now()-T0));el.style.transitionDelay=(base+Math.min(n++,6)*80)+'ms';el.classList.add('in');io.unobserve(el)})},{rootMargin:'0px 0px -8% 0px'});
  items.forEach(function(el){io.observe(el)});}
 if(window.Lenis&&!slow){var lenis=new Lenis({duration:1.15,anchors:true,smoothWheel:true});window.__lenis=lenis;(function r(t){lenis.raf(t);requestAnimationFrame(r)})(performance.now());}

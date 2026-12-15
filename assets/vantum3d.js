@@ -284,6 +284,7 @@
       try { v.E.render(v.scene(t, v.ptr, v)); } catch (e) { v.visible = false; } }
     if (!reduce) requestAnimationFrame(frame);
   }
-  if (views.length) { if (reduce) { setTimeout(frame, 50); window.addEventListener('resize', frame); } else requestAnimationFrame(frame); }
+  // Draw the first frame right away so the 3D is already there when the page fades in.
+  if (views.length) { if (reduce) { frame(); window.addEventListener('resize', frame); } else frame(); }
   window.__v3d = views.length;
 })();
