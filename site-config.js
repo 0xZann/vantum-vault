@@ -6,7 +6,7 @@ window.VANTUM_CONFIG = {
   contractAddress: '0x6014d7622493748746787ae8d02b61758381a220',
 
   // Link to the $VANTUM page on the launchpad, for example 'https://...'
-  buyUrl: '',
+  buyUrl: 'https://ponsfamily.com/launchpad/0x6014d7622493748746787ae8d02b61758381a220',
 
   // Launchpad name, for example 'Montra'
   launchpad: 'Pons V2',
