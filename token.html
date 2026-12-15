@@ -119,7 +119,8 @@ html.lenis,html.lenis body{height:auto}html.lenis{scroll-behavior:auto!important
 <div style="display: flex; justify-content: space-between; gap: 16px; padding: 16px 0; border-top: 1px solid #1F201C; border-bottom: 1px solid #1F201C"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8F8D83">CONTRACT</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 14px; text-align: right; overflow-wrap: anywhere" data-config="contractAddress">Announced at launch</span></div>
 <div id="kchart" hidden style="margin-top: 32px">
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8F8D83"><span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 7px; height: 7px; border-radius: 50%; background: var(--accent); display: inline-block; animation: kblink 1.6s steps(1) infinite"></span>LIVE CHART</span><span>DEXSCREENER</span></div>
-<div style="position: relative; width: 100%; height: clamp(380px, 62vh, 520px); border: 1px solid #1F201C; background: #0A0B0A; overflow: hidden"><iframe title="$VANTUM live chart on DexScreener" loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0" allow="clipboard-write"></iframe></div>
+<div style="position: relative; width: 100%; height: clamp(380px, 62vh, 520px); border: 1px solid #1F201C; background: #0A0B0A; overflow: hidden"><div data-chart-wait style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px; text-align: center"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .14em; color: #8F8D83; display: inline-flex; align-items: center; gap: 8px"><span style="width: 7px; height: 7px; border-radius: 50%; background: var(--accent); display: inline-block; animation: kblink 1.6s steps(1) infinite"></span>ON THE PONS BONDING CURVE</span><span style="font-family: 'Instrument Serif', serif; font-size: 30px; line-height: 1.1; color: #E9E5D9; max-width: 300px">The chart goes live once $VANTUM graduates.</span><span style="font-size: 14px; line-height: 1.5; color: #B9B6AB; max-width: 320px">Until then, trade it directly on Pons. This box updates by itself.</span><a data-chart-pons href="https://ponsfamily.com" target="_blank" rel="noopener" style="margin-top: 6px; display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; background: var(--accent); color: #FFFFFF; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .08em; text-decoration: none">TRADE ON PONS</a></div>
+<iframe title="$VANTUM live chart on DexScreener" loading="lazy" hidden referrerpolicy="no-referrer-when-downgrade" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0" allow="clipboard-write"></iframe></div>
 <a data-chart-link href="https://dexscreener.com/robinhood" target="_blank" rel="noopener" style="display: flex; align-items: center; justify-content: center; margin-top: 10px; min-height: 44px; border: 1px solid #2A2B26; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .08em; text-decoration: none; color: #E9E5D9">OPEN FULL CHART ON DEXSCREENER</a>
 </div>
 </div>
@@ -300,8 +301,15 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList
 <script>
 (function(){var c=window.VANTUM_CONFIG||{},ca=(c.contractAddress||'').trim(),box=document.getElementById('kchart');
 if(!box||!/^0x[0-9a-fA-F]{40}$/.test(ca))return;
-box.querySelector('iframe').src='https://dexscreener.com/robinhood/'+ca+'?embed=1&loadChartSettings=0&trades=0&tabs=0&info=0&chartLeftToolbar=0&chartTheme=dark&theme=dark&chartStyle=1&chartType=usd&interval=15';
-box.querySelector('[data-chart-link]').href='https://dexscreener.com/robinhood/'+ca;box.hidden=false;})();
+var f=box.querySelector('iframe'),wait=box.querySelector('[data-chart-wait]'),link=box.querySelector('[data-chart-link]'),pons=box.querySelector('[data-chart-pons]');
+var buy=(c.buyUrl||'').trim();if(/^https:\/\//.test(buy))pons.href=buy;
+link.href='https://dexscreener.com/robinhood/'+ca;box.hidden=false;
+function show(pair){f.src='https://dexscreener.com/robinhood/'+pair+'?embed=1&loadChartSettings=0&trades=0&tabs=0&info=0&chartLeftToolbar=0&chartTheme=dark&theme=dark&chartStyle=1&chartType=usd&interval=15';link.href='https://dexscreener.com/robinhood/'+pair;f.hidden=false;wait.hidden=true;}
+function check(){fetch('https://api.dexscreener.com/tokens/v1/robinhood/'+ca).then(function(r){return r.json()}).then(function(d){
+ var ps=(Array.isArray(d)?d:(d&&d.pairs)||[]).filter(function(p){return p&&p.pairAddress});
+ if(ps.length){ps.sort(function(a,b){return((b.liquidity||{}).usd||0)-((a.liquidity||{}).usd||0)});show(ps[0].pairAddress)}else setTimeout(check,60000);
+}).catch(function(){setTimeout(check,60000)});}
+check();})();
 </script>
 <script src="assets/routes.js"></script>
 </body>
