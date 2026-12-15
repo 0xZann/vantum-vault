@@ -9,7 +9,7 @@ window.VANTUM_CONFIG = {
   buyUrl: '',
 
   // Launchpad name, for example 'Montra'
-  launchpad: '',
+  launchpad: 'Pons V2',
 
   // Total supply as text, for example '1,000,000,000'
   totalSupply: '1,000,000,000',
