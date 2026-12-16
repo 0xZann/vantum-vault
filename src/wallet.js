@@ -1,28 +1,16 @@
 import { createAppKit } from '@reown/appkit'
-import { defineChain } from '@reown/appkit/networks'
+import { base } from '@reown/appkit/networks'
 import { WagmiAdapter } from '@reown/appkit-adapter-wagmi'
 
 const projectId = 'cd37bd6b86ac229c8cab7c3b8530d576'
 
-// Robinhood Chain mainnet (Arbitrum Orbit L2, gas in ETH)
-const robinhood = defineChain({
-  id: 4663,
-  caipNetworkId: 'eip155:4663',
-  chainNamespace: 'eip155',
-  name: 'Robinhood Chain',
-  nativeCurrency: { name: 'Ether', symbol: 'ETH', decimals: 18 },
-  rpcUrls: { default: { http: ['https://rpc.mainnet.chain.robinhood.com'] } },
-  blockExplorers: { default: { name: 'Blockscout', url: 'https://robinhoodchain.blockscout.com' } }
-})
-
-const networks = [robinhood]
+const networks = [base]
 const wagmiAdapter = new WagmiAdapter({ projectId, networks })
 
 const modal = createAppKit({
   adapters: [wagmiAdapter],
   networks,
-  defaultNetwork: robinhood,
-  chainImages: { 4663: 'https://vantum.fun/assets/robinhood-chain-96.png' },
+  defaultNetwork: base,
   projectId,
   metadata: {
     name: 'Vantum',

@@ -1,6 +1,6 @@
 # Vantum
 
-Landing page for Vantum ($VANTUM), a post-quantum self-custody vault on Robinhood Chain.
+Landing page for Vantum ($VANTUM), a post-quantum self-custody vault on Base.
 
 It is a single static page with no build step: `home.html` (served at /home; / redirects there), `token.html`, `vault.html` and the `assets/` folder.
 
@@ -22,7 +22,7 @@ Edit `site-config.js` to set the contract address, buy link, launchpad and total
 
 ## Still to fill in
 
-- `[LAUNCHPAD]`, `[TOTAL SUPPLY]` and `[CONTRACT ADDRESS]` in the Token section, once the token is live on Robinhood Chain
+- `[LAUNCHPAD]`, `[TOTAL SUPPLY]` and `[CONTRACT ADDRESS]` in the Token section, once the token is live on Base
 - Link for Buy $VANTUM (it currently points to `#access`)
 
 ## Brand files
@@ -31,7 +31,7 @@ Edit `site-config.js` to set the contract address, buy link, launchpad and total
 
 ## Wallet connect
 
-Connect Wallet uses Reown AppKit on Robinhood Chain mainnet (chain ID 4663, gas in ETH, explorer robinhoodchain.blockscout.com). The source is `src/wallet.js`; the built files in `assets/wallet/` come from it:
+Connect Wallet uses Reown AppKit on Base mainnet (chain ID 8453, gas in ETH, explorer basescan.org). The source is `src/wallet.js`; the built files in `assets/wallet/` come from it:
 
 ```bash
 npm i @reown/appkit @reown/appkit-adapter-wagmi wagmi viem @tanstack/query-core esbuild

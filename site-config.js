@@ -2,14 +2,14 @@
 // site updates itself on the next deploy. Leave a value empty ('') to show
 // "Announced at launch" (or "SOON" on the buy button).
 window.VANTUM_CONFIG = {
-  // Token contract address on Robinhood Chain, for example '0x1234...abcd'
-  contractAddress: '0x6014d7622493748746787ae8d02b61758381a220',
+  // Token contract address on Base, for example '0x1234...abcd'
+  contractAddress: '',
 
   // Link to the $VANTUM page on the launchpad, for example 'https://...'
-  buyUrl: 'https://ponsfamily.com/launchpad/0x6014d7622493748746787ae8d02b61758381a220',
+  buyUrl: '',
 
   // Launchpad name, for example 'Montra'
-  launchpad: 'Pons V2',
+  launchpad: '',
 
   // Total supply as text, for example '1,000,000,000'
   totalSupply: '1,000,000,000',
